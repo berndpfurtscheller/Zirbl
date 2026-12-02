@@ -24,26 +24,42 @@
 
 /* --------------------------------------------------------------------------
    2. Variablen
-   Kontraste (gegen Hintergrund #F7F5EF / Fläche #FFFFFF):
-   --c-text      #1C2622  ≈ 15,0 : 1 / 15,9 : 1
-   --c-primary   #1F4D3A  ≈  8,9 : 1 /  9,4 : 1
-   --c-wood      #8A5A2B  ≈  5,4 : 1 /  5,9 : 1   (Text erlaubt)
-   --c-muted     #4F5B56  ≈  6,5 : 1 /  6,9 : 1
-   --c-border    #6B7770  ≈  4,3 : 1               (UI ≥ 3 : 1)
-   Text auf --c-wood-light #E9DCC9: #1C2622 ≈ 11,7 : 1, #1F4D3A ≈ 7,1 : 1
+
+   FARBMARKE – Zirbengrün + Holzton
+   Feste Anordnung auf allen Seiten:
+   · ca. 70 % Zirbengrün  als Fläche: Header, Hero, Buttons
+   · ca. 30 % Holzton     als Akzentfläche: Übungshinweis, Footer, Tabellenköpfe,
+                          Button im Header
+   · Holz-Akzent          nur für Linien und Details (Trennlinien, Rahmen)
+   Keine weiteren Markenfarben. Alle anderen Farben unten sind Neutraltöne
+   (Text, Hintergrund, Flächen) und tragen keine Markenwirkung.
+
+   Kontraste:
+   Zirbengrün #1F4D3A auf #F7F5EF ≈ 8,9 : 1, auf #FFFFFF ≈ 9,4 : 1
+   #FFFFFF auf Zirbengrün ≈ 9,4 : 1;  Holzton #E9DCC9 auf Zirbengrün ≈ 7,1 : 1
+   Zirbengrün auf Holzton ≈ 7,1 : 1;  Text #1C2622 auf Holzton ≈ 11,7 : 1
+   Holz-Akzent #8A5A2B auf #F7F5EF ≈ 5,4 : 1, auf #FFFFFF ≈ 5,9 : 1 (Linien ≥ 3 : 1)
+   Text #1C2622 auf #F7F5EF ≈ 15,0 : 1;  gedämpft #4F5B56 auf #FFFFFF ≈ 6,9 : 1
    -------------------------------------------------------------------------- */
 :root {
-  --c-primary: #1F4D3A;
-  --c-primary-dark: #163829;
+  /* Markenfarben (Farbmarke) */
+  --brand-green: #1F4D3A;        /* Zirbengrün, 70 % */
+  --brand-wood-light: #E9DCC9;   /* Holzton, 30 %, nur als Fläche */
+  --brand-wood: #8A5A2B;         /* Holz-Akzent, nur Linien und Details */
+
+  /* Neutraltöne */
   --c-text: #1C2622;
   --c-bg: #F7F5EF;
   --c-surface: #FFFFFF;
-  --c-wood: #8A5A2B;
-  --c-wood-light: #E9DCC9;
   --c-muted: #4F5B56;
-  --c-border: #6B7770;
-  --c-border-subtle: #D9D4C7; /* nur dekorativ, nie als einzige Abgrenzung */
-  --c-on-primary: #FFFFFF;
+
+  /* Zuordnung (immer über diese Namen arbeiten) */
+  --c-primary: var(--brand-green);
+  --c-on-primary: var(--c-surface);
+  --c-wood-light: var(--brand-wood-light);
+  --c-wood: var(--brand-wood);
+  --c-border: var(--brand-wood);              /* Linien, Rahmen */
+  --c-border-subtle: var(--brand-wood-light); /* dekorative Trennlinien */
 
   --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -208,7 +224,7 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   6. Skip-Link
+   6. Skip-Link (Holzton, damit er auf dem grünen Header sichtbar ist)
    -------------------------------------------------------------------------- */
 .skip-link {
   position: absolute;
@@ -216,8 +232,8 @@ a:hover {
   top: var(--space-2);
   z-index: 1000;
   padding: var(--space-2) var(--space-3);
-  background: var(--c-primary);
-  color: var(--c-on-primary);
+  background: var(--c-wood-light);
+  color: var(--c-primary);
   font-weight: 600;
   border-radius: var(--radius-sm);
   transform: translateY(-200%);
@@ -225,15 +241,17 @@ a:hover {
 
 .skip-link:focus {
   transform: none;
-  outline-color: var(--c-text);
+  outline-color: var(--c-primary);
 }
 
 /* --------------------------------------------------------------------------
-   7. Header
+   7. Header – Zirbengrün als Fläche, Holz-Akzent als Abschlusslinie
    -------------------------------------------------------------------------- */
 .site-header {
-  background: var(--c-surface);
-  border-bottom: 1px solid var(--c-border-subtle);
+  --focus-color: var(--c-wood-light);   /* ≈ 7,1 : 1 auf Zirbengrün */
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  border-bottom: 4px solid var(--c-wood);
 }
 
 .site-header__inner {
@@ -247,14 +265,20 @@ a:hover {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
   min-height: 44px;
-  font-family: var(--font-heading);
-  font-size: 1.75rem;
-  font-weight: 650;
-  color: var(--c-primary);
-  text-decoration: none;
   margin-right: auto;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.brand img {
+  display: block;
+  width: auto;
+  height: 44px;
+}
+
+@media (min-width: 48em) {
+  .brand img { height: 52px; }
 }
 
 .site-nav {
@@ -276,25 +300,37 @@ a:hover {
   align-items: center;
   min-height: 44px;
   padding: 0 var(--space-2);
-  color: var(--c-text);
+  color: var(--c-on-primary);
   text-decoration: none;
   border-radius: var(--radius-sm);
 }
 
 .site-nav a:hover {
-  color: var(--c-primary);
+  color: var(--c-wood-light);
   text-decoration: underline;
 }
 
 .site-nav a[aria-current="page"] {
-  color: var(--c-primary);
   font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 2px;
 }
 
+/* „Premium holen“: Holzton-Akzentfläche auf Grün */
 .header-cta {
   order: 2;
+}
+
+.site-header .header-cta {
+  background: var(--c-wood-light);
+  border-color: var(--c-wood-light);
+  color: var(--c-primary);
+}
+
+.site-header .header-cta:hover {
+  background: transparent;
+  border-color: var(--c-wood-light);
+  color: var(--c-wood-light);
 }
 
 @media (min-width: 56em) {
@@ -331,8 +367,8 @@ a:hover {
 }
 
 .button:hover {
-  background: var(--c-primary-dark);
-  border-color: var(--c-primary-dark);
+  background: var(--c-wood-light);
+  color: var(--c-primary);
 }
 
 .button--secondary {
@@ -358,12 +394,63 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
+   9a. Farbmuster (Darstellung der Farbmarke, Über uns M2)
+   Zwei Farbfelder im Verhältnis 70 : 30. Die Information steht zusätzlich
+   als Text darunter (Name, Anteil, Hex, RGB), nicht nur als Farbe (WCAG 1.4.1).
+   -------------------------------------------------------------------------- */
+.swatch {
+  margin: 0 0 var(--space-3);
+}
+
+.swatch__bar {
+  display: flex;
+  height: 6rem;
+  border: 1px solid var(--c-border);   /* grenzt den hellen Holzton ab */
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.swatch__field--green { flex: 7; background: var(--brand-green); }
+.swatch__field--wood  { flex: 3; background: var(--brand-wood-light); }
+
+.swatch__list {
+  display: flex;
+  margin: var(--space-3) 0 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.swatch__item { min-width: 0; }
+.swatch__item:first-child { flex: 7; }
+.swatch__item:last-child  { flex: 3; padding-left: var(--space-2); }
+
+.swatch__item dt {
+  font-weight: 600;
+}
+
+.swatch__item dd {
+  margin: 0;
+}
+
+.swatch__item code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95em;
+  white-space: nowrap;
+}
+
+/* Sehr schmal: Angaben untereinander statt im 70:30-Raster */
+@media (max-width: 24em) {
+  .swatch__list { flex-direction: column; gap: var(--space-2); }
+  .swatch__item:last-child { padding-left: 0; }
+}
+
+/* --------------------------------------------------------------------------
    10. Platzhalter (Texte, die der Projektinhaber selbst schreibt)
    -------------------------------------------------------------------------- */
 .placeholder {
   max-width: var(--measure);
   padding: var(--space-3);
-  border: 2px dashed var(--c-border);      /* ≈ 4,3 : 1 */
+  border: 2px dashed var(--c-border);      /* Holz-Akzent ≈ 5,9 : 1 */
   border-radius: var(--radius-sm);
   background: var(--c-surface);
   color: var(--c-muted);                   /* ≈ 6,9 : 1 auf Weiß */
@@ -496,5 +583,5 @@ thead th {
   .js-only {
     display: none !important;
   }
-  body { background: #fff; }
+  body { background: var(--c-surface); }
 }
