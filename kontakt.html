@@ -33,8 +33,9 @@
         <h1>Kontakt</h1>
         <p class="lead">Fragen, Feedback oder ein Fehler in der Karte? Schreib uns.</p>
 
+        <p>Wir sind erreichbar unter <strong>info@zirbl.com</strong>, <strong>+43 677 12345678</strong> oder über dieses Kontaktformular:</p>
+
         <form id="contact-form" action="#" method="post">
-          <p>Alle Felder sind Pflichtfelder.</p>
           <div>
             <label for="name">Name</label>
             <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
@@ -50,6 +51,7 @@
             <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
             <p id="message-error" class="error"></p>
           </div>
+          <p>* Alle Felder sind Pflichtfelder.</p>
           <!-- TODO: Datenschutzhinweis zum Kontaktformular -->
           <p><button type="submit" class="btn">Nachricht senden</button></p>
         </form>
