@@ -1,0 +1,157 @@
+/* Zirbl – Stylesheet (Ziel: WCAG 2.2 AA, keine externen Ressourcen) */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("fonts/fraunces-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Farbmarke Zirbengrün #1F4D3A – Kontrast auf #F7F5EF ≈ 8,9 : 1 */
+:root {
+  --green: #1F4D3A;
+  --green-dark: #163A2C;
+  --green-soft: #E3ECE6;
+  --line: #D8CDBB;
+  --text: #1C2622;
+  --muted: #4F5B56;
+  --bg: #F7F5EF;
+  --white: #FFFFFF;
+  --error: #A3261B;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.6 "Inter", system-ui, sans-serif;
+}
+
+h1, h2, h3 {
+  overflow-wrap: break-word;
+  hyphens: auto;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--green-dark);
+}
+h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.2rem); margin: 0 0 0.5rem; }
+h2 { font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.1rem); }
+
+p { max-width: 68ch; }
+img { max-width: 100%; height: auto; }
+a { color: var(--green); text-underline-offset: 0.2em; }
+
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
+.skip-link { position: absolute; left: 1rem; top: -100px; background: var(--white); padding: 0.75rem 1rem; z-index: 10; }
+.skip-link:focus { top: 1rem; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+main section { padding: 3.5rem 0; }
+.alt { background: var(--white); }
+.lead { font-size: 1.2rem; color: var(--muted); }
+
+/* Header */
+header { background: var(--white); border-bottom: 1px solid var(--line); }
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 4.5rem; }
+.logo img { display: block; height: 2.5rem; width: auto; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+nav a { display: block; padding: 0.6rem 0.8rem; color: var(--text); text-decoration: none; border-radius: 8px; font-weight: 500; }
+nav a:hover { background: var(--green-soft); }
+nav a[aria-current="page"] { color: var(--green); font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  min-height: 48px;
+  padding: 0.75rem 1.4rem;
+  border: 2px solid var(--green);
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--white);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--green-dark); }
+.btn-outline { background: transparent; color: var(--green); }
+.btn-outline:hover { background: var(--green-soft); }
+
+/* Startseite */
+.hero { display: grid; gap: 2rem; align-items: center; }
+.hero img { width: 200px; justify-self: center; }
+@media (min-width: 50em) { .hero { grid-template-columns: 1fr auto; } }
+
+.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+.card h3 { margin-top: 0; }
+.card.featured { border: 2px solid var(--green); }
+.price { font-family: "Fraunces", Georgia, serif; font-size: 2.2rem; font-weight: 600; color: var(--green-dark); margin: 0; }
+.price small { font: 1rem "Inter", sans-serif; color: var(--muted); }
+.card ul { padding-left: 1.2rem; }
+
+.notice { padding: 1rem 1.25rem; border-left: 4px solid var(--green); background: var(--green-soft); border-radius: 8px; }
+.notice:empty { display: none; }
+
+/* Über uns: Marken */
+.brand { display: grid; gap: 1.5rem; align-items: center; padding: 2rem 0; border-top: 1px solid var(--line); }
+@media (min-width: 50em) { .brand { grid-template-columns: 280px 1fr; } }
+.brand-stage { display: grid; place-items: center; min-height: 180px; padding: 1.5rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+.brand-stage img { max-height: 110px; width: auto; }
+.brand-stage.color { background: var(--green); color: var(--white); font-weight: 600; }
+
+/* Formular */
+form { display: grid; gap: 1.25rem; max-width: 40rem; }
+label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+input, textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.85rem;
+  border: 2px solid #6B7570;
+  border-radius: 8px;
+  font: inherit;
+}
+textarea { min-height: 9rem; }
+[aria-invalid="true"] { border-color: var(--error); }
+.error { color: var(--error); font-weight: 600; margin: 0.3rem 0 0; }
+.error:empty { display: none; }
+
+/* Platzhalter für selbst zu schreibende Rechtstexte */
+.todo { padding: 1.5rem; border: 2px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
+
+/* Footer */
+footer { background: var(--white); border-top: 1px solid var(--line); padding: 2rem 0; font-size: 0.95rem; }
+footer ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; padding: 0; margin: 0 0 1rem; }
+footer a, .link-button { display: inline-block; padding: 0.3rem 0; }
+.link-button { background: none; border: 0; color: var(--green); font: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+footer p { margin: 0; color: var(--muted); }
+
+/* Cookie-Banner (gemockt) */
+.cookie-banner {
+  position: fixed;
+  left: 1rem; right: 1rem; bottom: 1rem;
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: var(--white);
+  border: 2px solid var(--green);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.2);
+}
+.cookie-banner h2 { margin-top: 0; font-size: 1.3rem; }
+.cookie-banner .buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

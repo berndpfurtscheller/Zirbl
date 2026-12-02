@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zirbl – der Open-Source-Tourenplaner für die Alpen</title>
+  <meta name="description" content="Zirbl ist ein kostenloser Open-Source-Tourenplaner für Bergwanderungen und Hüttentouren in den Alpen.">
+  <link rel="icon" href="img/bildmarke.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="img/wordbildmarke.svg" alt="Zirbl – zur Startseite" width="176" height="64"></a>
+      <nav aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Start</a></li>
+          <li><a href="ueber-uns.html">Über uns</a></li>
+          <li><a href="lizenz.html">Lizenz</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section>
+      <div class="container hero">
+        <div>
+          <h1>Zirbl – der Open-Source-Tourenplaner für die Alpen</h1>
+          <p class="lead">Plane Bergwanderungen und mehrtägige Hüttentouren auf Basis von OpenStreetMap. Im Web, auf Android und iOS, ohne Konto und ohne Tracking.</p>
+          <p><a class="btn" href="#preise">Preise ansehen</a> <a class="btn btn-outline" href="#funktionen">Funktionen</a></p>
+        </div>
+        <img src="img/bildmarke.svg" alt="" width="200" height="200">
+      </div>
+    </section>
+
+    <section id="funktionen" class="alt">
+      <div class="container">
+        <h2>Funktionen</h2>
+        <div class="grid">
+          <div class="card"><h3>Routenplanung</h3><p>Routen auf Wanderwegen mit Distanz, Höhenmetern, Höhenprofil und Gehzeit.</p></div>
+          <div class="card"><h3>SAC-Skala</h3><p>Jeder Abschnitt zeigt die Schwierigkeit nach der SAC-Wanderskala von T1 bis T6.</p></div>
+          <div class="card"><h3>Hütten &amp; Etappen</h3><p>Mehrtägige Touren in Etappen von Hütte zu Hütte planen.</p></div>
+          <div class="card"><h3>GPX</h3><p>Touren als GPX-Datei importieren und exportieren.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Für wen ist Zirbl?</h2>
+        <p>Für Wandernde und Bergsteigende, die ihre Touren in den Alpen selbst planen, von der Halbtageswanderung bis zur mehrtägigen Hüttentour. Und für alle, denen Open Source und Privatsphäre wichtig sind.</p>
+      </div>
+    </section>
+
+    <section id="preise" class="alt">
+      <div class="container">
+        <h2>Preise</h2>
+        <p>Die Planung bleibt kostenlos. Mit Premium unterstützt du die Entwicklung und bekommst Funktionen für unterwegs.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Free</h3>
+            <p class="price">0 €</p>
+            <ul>
+              <li>Alle Planungsfunktionen</li>
+              <li>GPX-Import und -Export</li>
+              <li>Ohne Konto, ohne Tracking</li>
+            </ul>
+            <a class="btn btn-outline" href="#funktionen">Kostenlos nutzen</a>
+          </div>
+          <div class="card featured">
+            <h3>Premium monatlich</h3>
+            <p class="price">3,99 € <small>/ Monat</small></p>
+            <ul>
+              <li>Alles aus Free</li>
+              <li>Offline-Karten</li>
+              <li>Verschlüsselte Synchronisierung, Server in der EU</li>
+              <li>Alpenwetter</li>
+            </ul>
+            <button type="button" class="btn" data-buy="Premium monatlich">Kaufen</button>
+          </div>
+          <div class="card featured">
+            <h3>Premium jährlich</h3>
+            <p class="price">29,99 € <small>/ Jahr</small></p>
+            <ul>
+              <li>Alles aus Premium monatlich</li>
+              <li>Rund 37 % günstiger</li>
+            </ul>
+            <button type="button" class="btn" data-buy="Premium jährlich">Kaufen</button>
+          </div>
+        </div>
+        <p>Alle Preise inkl. USt. <!-- TODO: Hinweise zu Laufzeit, Kündigung, Rücktrittsrecht --></p>
+        <p id="buy-notice" class="notice" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <ul aria-label="Rechtliches">
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="lizenz.html">Lizenz</a></li>
+        <li><a href="barrierefreiheit.html">Barrierefreiheit</a></li>
+        <li><a href="medien.html">Medien &amp; Lizenzen</a></li>
+        <li><button type="button" class="link-button" data-open-cookies>Cookie-Einstellungen</button></li>
+      </ul>
+      <p>© 2026 Zirbl GmbH, Innsbruck</p>
+    </div>
+  </footer>
+
+  <!-- Cookie-Banner (gemockt): Auswahl wird nur im localStorage gespeichert -->
+  <section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
+    <h2 id="cookie-title">Cookies</h2>
+    <p><!-- TODO: Text Cookie-Banner (Zweck, Kategorien, Link zur Datenschutzerklärung) --></p>
+    <div class="buttons">
+      <button type="button" class="btn" data-consent="alle">Alle akzeptieren</button>
+      <button type="button" class="btn" data-consent="notwendig">Nur notwendige</button>
+    </div>
+  </section>
+</body>
+</html>
