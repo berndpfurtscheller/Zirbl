@@ -101,6 +101,7 @@ html {
 
 body {
   margin: 0;
+  padding-bottom: var(--cookie-banner-space, 0px); /* Platz für das Cookie-Banner (main.js) */
   font-family: var(--font-body);
   font-size: var(--fs-base);
   line-height: var(--lh-base);
@@ -122,7 +123,7 @@ h1, h2, h3, h4 {
   line-height: 1.2;
   color: var(--c-primary);
   margin: var(--space-5) 0 var(--space-3);
-  hyphens: auto;
+  hyphens: manual;   /* Komposita nur an echten Bindestrichen trennen */
 }
 
 h1 { font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem); margin-top: 0; }
@@ -165,7 +166,7 @@ a:hover {
 :target,
 :focus {
   scroll-margin-top: var(--space-5);
-  scroll-margin-bottom: 12rem; /* Platz für das Cookie-Banner (Schritt 4) */
+  scroll-margin-bottom: calc(var(--cookie-banner-space, 0px) + var(--space-3)); /* nie hinter dem Cookie-Banner */
 }
 
 .visually-hidden {
@@ -258,8 +259,53 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2) var(--space-4);
+  gap: var(--space-2);
   padding-block: var(--space-3);
+}
+
+@media (min-width: 56em) {
+  .site-header__inner { column-gap: var(--space-4); }
+}
+
+/* Menü-Button (nur mit JavaScript, nur auf schmalen Bildschirmen) */
+.nav-toggle {
+  order: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--c-wood-light);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--c-wood-light);
+  cursor: pointer;
+}
+
+.nav-toggle svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.nav-toggle:hover,
+.nav-toggle[aria-expanded="true"] {
+  background: var(--c-wood-light);
+  color: var(--c-primary);
+}
+
+/* Mit JavaScript ist die Navigation auf schmalen Bildschirmen eingeklappt */
+.js .nav-toggle[aria-expanded="false"] ~ .site-nav {
+  display: none;
+}
+
+@media (min-width: 56em) {
+  .nav-toggle { display: none; }
+  .js .nav-toggle[aria-expanded="false"] ~ .site-nav { display: block; }
 }
 
 .brand {
@@ -327,6 +373,14 @@ a:hover {
   color: var(--c-primary);
 }
 
+/* Schmale Bildschirme: kompakter, damit Logo, Button und Menü in eine Zeile passen */
+@media (max-width: 55.99em) {
+  .site-header .header-cta {
+    padding-inline: 0.875rem;
+    font-size: 1rem;
+  }
+}
+
 .site-header .header-cta:hover {
   background: transparent;
   border-color: var(--c-wood-light);
@@ -369,6 +423,16 @@ a:hover {
 .button:hover {
   background: var(--c-wood-light);
   color: var(--c-primary);
+}
+
+/* Deaktivierter Button (Kontakt-Mock): erkennbar inaktiv */
+.button:disabled,
+.button:disabled:hover {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--c-border);
+  color: var(--c-muted);
+  cursor: not-allowed;
 }
 
 .button--secondary {
@@ -546,6 +610,380 @@ thead th {
 }
 
 /* --------------------------------------------------------------------------
+   12a. Hinweise
+   -------------------------------------------------------------------------- */
+.notice {
+  max-width: var(--measure);
+  padding: var(--space-3);
+  border-left: 4px solid var(--c-wood);
+  background: var(--c-wood-light);
+  color: var(--c-text);
+}
+
+/* --------------------------------------------------------------------------
+   12b. Abschnitte (Startseite)
+   -------------------------------------------------------------------------- */
+.section--surface { background: var(--c-surface); }
+.section--wood    { background: var(--c-wood-light); }
+
+.section h2 { margin-top: 0; }
+
+.section__intro {
+  font-size: 1.15rem;
+  margin-bottom: var(--space-5);
+}
+
+@media (min-width: 48em) {
+  .section { padding-block: var(--space-6); }
+}
+
+/* Hero – Zirbengrün als Fläche */
+.hero {
+  --focus-color: var(--c-wood-light);
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  padding-block: var(--space-5);
+}
+
+.hero h1 {
+  color: var(--c-on-primary);
+  margin-bottom: var(--space-4);
+}
+
+.hero__inner {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.hero__lead {
+  font-size: 1.2rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-3);
+}
+
+.hero__platforms {
+  color: var(--c-wood-light);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.hero__media {
+  margin: 0;
+}
+
+@media (min-width: 56em) {
+  .hero { padding-block: var(--space-6); }
+  .hero__inner { grid-template-columns: 1.1fr 1fr; }
+}
+
+/* Buttons auf grüner Fläche */
+.button--on-dark {
+  background: var(--c-wood-light);
+  border-color: var(--c-wood-light);
+  color: var(--c-primary);
+}
+
+.button--on-dark:hover {
+  background: transparent;
+  border-color: var(--c-wood-light);
+  color: var(--c-wood-light);
+}
+
+.button--outline-on-dark {
+  background: transparent;
+  border-color: var(--c-wood-light);
+  color: var(--c-wood-light);
+}
+
+.button--outline-on-dark:hover {
+  background: var(--c-wood-light);
+  color: var(--c-primary);
+}
+
+/* Medien-Platzhalter (Foto/Video, werden in Schritt 6 ersetzt) */
+.media-placeholder {
+  display: grid;
+  place-items: center;
+  padding: var(--space-3);
+  border: 2px dashed var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  color: var(--c-muted);
+  text-align: center;
+  font-style: italic;
+}
+
+.media-placeholder--16x9 { aspect-ratio: 16 / 9; }
+
+.video-frame {
+  max-width: 900px;
+}
+
+/* Funktionsliste */
+.feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 40em) {
+  .feature-list { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 64em) {
+  .feature-list { grid-template-columns: repeat(3, 1fr); }
+}
+
+.feature h3 {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: 1.2rem;
+}
+
+.feature p {
+  margin: 0;
+}
+
+.feature__icon {
+  width: 56px;
+  height: 56px;
+  padding: 12px;
+  border-radius: 50%;
+  background: var(--c-wood-light);
+  fill: none;
+  stroke: var(--c-primary);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Text + Bild nebeneinander */
+.split {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+@media (min-width: 48em) {
+  .split { grid-template-columns: 1.2fr 1fr; }
+}
+
+.app-mockup {
+  display: block;
+  width: min(100%, 280px);
+  margin-inline: auto;
+}
+
+/* Preiskarten */
+.pricing {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 56em) {
+  .pricing { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+}
+
+.price-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.price-card--accent {
+  border: 2px solid var(--c-wood);
+}
+
+.price-card__title {
+  margin: 0 0 var(--space-2);
+}
+
+.price {
+  margin: 0 0 var(--space-3);
+}
+
+.price__amount {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  font-weight: 650;
+  color: var(--c-primary);
+}
+
+.price__period {
+  color: var(--c-muted);
+}
+
+.price-card__badge {
+  align-self: flex-start;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--c-wood-light);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.price-card__lead {
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+.price-card__note {
+  margin-top: auto;
+  color: var(--c-muted);
+  font-size: 1rem;
+}
+
+.price-card__cta {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-4);
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 1.75rem;
+  margin-bottom: var(--space-1);
+}
+
+.check-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.45em;
+  width: 0.45rem;
+  height: 0.8rem;
+  border: solid var(--c-primary);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+/* --------------------------------------------------------------------------
+   12c. Kontaktformular (reines Gestaltungs-Mock) und Kasse
+   -------------------------------------------------------------------------- */
+.checkout {
+  max-width: 46rem;
+}
+
+.checkout .notice {
+  margin-bottom: var(--space-5);
+}
+
+.field {
+  margin-bottom: var(--space-4);
+}
+
+.field label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--c-text);
+  background: var(--c-surface);
+  border: 2px solid var(--c-border);   /* Holz-Akzent ≈ 5,9 : 1 */
+  border-radius: var(--radius-sm);
+}
+
+.field textarea {
+  max-width: 40rem;
+  min-height: 10rem;
+  resize: vertical;
+}
+
+.form-privacy {
+  margin: var(--space-4) 0;
+}
+
+.form-privacy h3 {
+  margin-top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   12d. Cookie-Banner (wird von main.js eingefügt)
+   Nicht blockierend: kein Overlay, keine Fokusfalle. Beide Buttons gleich.
+   -------------------------------------------------------------------------- */
+.cookie-banner {
+  position: fixed;
+  left: var(--space-2);
+  right: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 900;
+  max-width: 44rem;
+  max-height: 60vh;
+  overflow-y: auto;
+  margin-inline: auto;
+  padding: var(--space-4);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-subtle);
+  border-top: 4px solid var(--c-primary);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 32px rgba(28, 38, 34, 0.25);
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+.cookie-banner__title {
+  margin: 0 0 var(--space-2);
+  font-size: 1.35rem;
+}
+
+.cookie-banner .placeholder {
+  margin-bottom: var(--space-3);
+}
+
+.cookie-banner__state {
+  font-size: 1rem;
+  color: var(--c-muted);
+}
+
+.cookie-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.cookie-banner__actions .button {
+  flex: 1 1 12rem;
+}
+
+.cookie-banner__link {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.cookie-banner__link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* --------------------------------------------------------------------------
    13. Bewegung reduzieren
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -580,6 +1018,8 @@ thead th {
   .skip-link,
   .site-nav,
   .header-cta,
+  .nav-toggle,
+  .cookie-banner,
   .js-only {
     display: none !important;
   }

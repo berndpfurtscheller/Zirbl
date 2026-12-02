@@ -19,8 +19,12 @@
       <a class="brand" href="index.html">
         <img src="assets/img/zirbl-logo-hell.svg" alt="Zirbl – zur Startseite" width="132" height="48">
       </a>
+      <button type="button" class="nav-toggle js-only" aria-expanded="false" aria-controls="hauptnavigation">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span class="visually-hidden">Menü</span>
+      </button>
       <nav class="site-nav" aria-label="Hauptnavigation">
-        <ul>
+        <ul id="hauptnavigation">
           <li><a href="index.html" aria-current="page">Start</a></li>
           <li><a href="index.html#preise">Preise</a></li>
           <li><a href="ueber-uns.html">Über uns</a></li>
@@ -32,9 +36,143 @@
   </header>
 
   <main id="main" tabindex="-1" aria-labelledby="main-title">
-    <div class="container page">
-      <h1 id="main-title">Zirbl – der Open-Source-Tourenplaner für die Alpen</h1>
-    </div>
+
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 id="main-title">Zirbl – der Open-Source-Tourenplaner für die Alpen</h1>
+          <p class="hero__lead">Planen Sie Bergwanderungen und mehrtägige Hüttentouren in den Alpen: mit Wegen, Höhenmetern und Gehzeiten auf Basis von OpenStreetMap. Kostenlos, ohne Konto und ohne Tracking.</p>
+          <p class="hero__actions">
+            <a class="button button--on-dark" href="kasse.html">Zirbl Premium holen</a>
+            <a class="button button--outline-on-dark" href="#funktionen">Funktionen ansehen</a>
+          </p>
+          <p class="hero__platforms">Für Web, Android und iOS</p>
+        </div>
+        <figure class="hero__media">
+          <div class="media-placeholder media-placeholder--16x9">
+            <span>Foto-Platzhalter: Hero, 16 : 9</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="funktionen" aria-labelledby="funktionen-title">
+      <div class="container">
+        <h2 id="funktionen-title">Alles für Ihre Tour – kostenlos</h2>
+        <p class="section__intro">Die Grundfunktionen von Zirbl sind frei verfügbar. Sie brauchen dafür weder ein Konto noch eine E-Mail-Adresse.</p>
+        <ul class="feature-list">
+          <li class="feature">
+            <svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6"/></svg>
+            <h3>Routenplanung auf Wanderwegen</h3>
+            <p>Start und Ziel setzen, Zwischenpunkte ergänzen: Zirbl führt Sie über markierte Wege und Steige.</p>
+          </li>
+          <li class="feature">
+            <svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20h18"/><path d="M3 16l4-5 3 3 4-7 4 5 3-2"/></svg>
+            <h3>Distanz, Höhenmeter und Gehzeit</h3>
+            <p>Jede Route mit Höhenprofil, Auf- und Abstieg sowie einer realistischen Gehzeit.</p>
+          </li>
+          <li class="feature">
+            <svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4v-4H4zM10 20h4v-9h-4zM16 20h4V4h-4z"/></svg>
+            <h3>SAC-Schwierigkeitsskala</h3>
+            <p>Jeder Abschnitt ist nach der SAC-Wanderskala eingestuft, von T1 bis T6. So wissen Sie vorher, was Sie erwartet.</p>
+          </li>
+          <li class="feature">
+            <svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>
+            <h3>Hütten und Etappen</h3>
+            <p>Mehrtägige Touren in Etappen gliedern und Hütten als Übernachtungsziele einplanen.</p>
+          </li>
+          <li class="feature">
+            <svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M9 14l3 3 3-3M12 10v7"/></svg>
+            <h3>GPX-Import und -Export</h3>
+            <p>Touren aus anderen Programmen übernehmen oder auf Ihr GPS-Gerät übertragen.</p>
+          </li>
+          <li class="feature">
+            <svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            <h3>Ohne Konto, ohne Tracking</h3>
+            <p>Planen Sie einfach los. Zirbl kommt ohne Anmeldung und ohne Tracking aus.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--surface" aria-labelledby="app-title">
+      <div class="container split">
+        <div class="split__text">
+          <h2 id="app-title">Ihre Tour auf einen Blick</h2>
+          <p>Karte, Route, Hütten und Höhenprofil auf einem Bildschirm: Zirbl zeigt Ihnen, wie lang die Etappe ist, wie viele Höhenmeter vor Ihnen liegen und wo Sie übernachten.</p>
+          <p>Der Name kommt von der Zirbe, der Zirbelkiefer, die in den Alpen bis hinauf an die Baumgrenze wächst. „Zirbl“ ist ihre mundartliche Verkleinerungsform.</p>
+        </div>
+        <div class="split__media">
+          <img class="app-mockup" src="assets/img/app-mockup.svg" width="320" height="640"
+               alt="Zirbl-App auf einem Smartphone: Karte mit eingezeichneter Route vom Start über eine Hütte zu einer zweiten Hütte, darunter Distanz, Aufstieg, Gehzeit und Höhenprofil.">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="preise" aria-labelledby="preise-title">
+      <div class="container">
+        <h2 id="preise-title">Preise</h2>
+        <p class="section__intro">Planen ist kostenlos. Mit Premium haben Sie Ihre Touren auch ohne Netz dabei. Alle Preise inkl. 20 % USt.</p>
+        <ul class="pricing">
+          <li class="card price-card">
+            <h3 class="price-card__title">Free</h3>
+            <p class="price"><span class="price__amount">0 €</span></p>
+            <ul class="check-list">
+              <li>Routenplanung auf Wanderwegen</li>
+              <li>Distanz, Höhenmeter, Höhenprofil, Gehzeit</li>
+              <li>SAC-Schwierigkeitsskala</li>
+              <li>Hütten und Etappenplanung</li>
+              <li>GPX-Import und -Export</li>
+              <li>Ohne Konto und ohne Tracking</li>
+            </ul>
+            <p class="price-card__note">Sofort nutzbar, keine Bestellung nötig.</p>
+          </li>
+          <li class="card price-card">
+            <h3 class="price-card__title">Premium monatlich</h3>
+            <p class="price"><span class="price__amount">3,99 €</span> <span class="price__period">pro Monat</span></p>
+            <p class="price-card__lead">Alles aus Free, dazu:</p>
+            <ul class="check-list">
+              <li>Offline-Karten</li>
+              <li>Synchronisierung, verschlüsselt, Server in der EU</li>
+              <li>Alpenwetter</li>
+            </ul>
+            <a class="button price-card__cta" href="kasse.html">Monatlich bestellen<span class="visually-hidden">: Premium für 3,99 € pro Monat</span></a>
+          </li>
+          <li class="card price-card price-card--accent">
+            <h3 class="price-card__title">Premium jährlich</h3>
+            <p class="price"><span class="price__amount">29,99 €</span> <span class="price__period">pro Jahr</span></p>
+            <p class="price-card__badge">Rund 37 % günstiger als monatlich</p>
+            <p class="price-card__lead">Alles aus Free, dazu:</p>
+            <ul class="check-list">
+              <li>Offline-Karten</li>
+              <li>Synchronisierung, verschlüsselt, Server in der EU</li>
+              <li>Alpenwetter</li>
+            </ul>
+            <a class="button price-card__cta" href="kasse.html">Jährlich bestellen<span class="visually-hidden">: Premium für 29,99 € pro Jahr</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--wood" aria-labelledby="open-source-title">
+      <div class="container">
+        <h2 id="open-source-title">Open Source</h2>
+        <p>Der Quellcode von Zirbl ist offen: Alle können nachvollziehen, wie die App funktioniert, und sie gemeinsam mit uns weiterentwickeln.</p>
+        <p><a href="lizenz.html">Details zur Lizenz</a></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="video-title">
+      <div class="container">
+        <h2 id="video-title">Zirbl im Video</h2>
+        <div class="video-frame">
+          <div class="media-placeholder media-placeholder--16x9">
+            <span>Video-Platzhalter, 16 : 9</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
