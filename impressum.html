@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impressum – Zirbl</title>
+  <meta name="description" content="Impressum der Zirbl GmbH">
+  <link rel="icon" href="img/bildmarke.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="img/wordbildmarke.svg" alt="Zirbl – zur Startseite" width="176" height="64"></a>
+      <nav aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="index.html">Start</a></li>
+          <li><a href="ueber-uns.html">Über uns</a></li>
+          <li><a href="lizenz.html">Lizenz</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section>
+      <div class="container">
+        <h1>Impressum</h1>
+        <!-- TODO: Impressum gemäß § 5 ECG, § 25 MedienG, § 14 UGB -->
+        <p class="todo">Inhalt folgt.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <ul aria-label="Rechtliches">
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="lizenz.html">Lizenz</a></li>
+        <li><a href="barrierefreiheit.html">Barrierefreiheit</a></li>
+        <li><a href="medien.html">Medien &amp; Lizenzen</a></li>
+        <li><button type="button" class="link-button" data-open-cookies>Cookie-Einstellungen</button></li>
+      </ul>
+      <p>© 2026 Zirbl GmbH, Innsbruck</p>
+    </div>
+  </footer>
+
+  <!-- Cookie-Banner (gemockt): Auswahl wird nur im localStorage gespeichert -->
+  <section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
+    <h2 id="cookie-title">Cookies</h2>
+    <p><!-- TODO: Text Cookie-Banner (Zweck, Kategorien, Link zur Datenschutzerklärung) --></p>
+    <div class="buttons">
+      <button type="button" class="btn" data-consent="alle">Alle akzeptieren</button>
+      <button type="button" class="btn" data-consent="notwendig">Nur notwendige</button>
+    </div>
+  </section>
+</body>
+</html>
