@@ -1,0 +1,500 @@
+/* ==========================================================================
+   Zirbl – Stylesheet
+   Mobile first · keine externen Ressourcen · WCAG 2.2 AA
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Schriften (SIL Open Font License 1.1, Lizenztexte in assets/fonts/)
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+   2. Variablen
+   Kontraste (gegen Hintergrund #F7F5EF / Fläche #FFFFFF):
+   --c-text      #1C2622  ≈ 15,0 : 1 / 15,9 : 1
+   --c-primary   #1F4D3A  ≈  8,9 : 1 /  9,4 : 1
+   --c-wood      #8A5A2B  ≈  5,4 : 1 /  5,9 : 1   (Text erlaubt)
+   --c-muted     #4F5B56  ≈  6,5 : 1 /  6,9 : 1
+   --c-border    #6B7770  ≈  4,3 : 1               (UI ≥ 3 : 1)
+   Text auf --c-wood-light #E9DCC9: #1C2622 ≈ 11,7 : 1, #1F4D3A ≈ 7,1 : 1
+   -------------------------------------------------------------------------- */
+:root {
+  --c-primary: #1F4D3A;
+  --c-primary-dark: #163829;
+  --c-text: #1C2622;
+  --c-bg: #F7F5EF;
+  --c-surface: #FFFFFF;
+  --c-wood: #8A5A2B;
+  --c-wood-light: #E9DCC9;
+  --c-muted: #4F5B56;
+  --c-border: #6B7770;
+  --c-border-subtle: #D9D4C7; /* nur dekorativ, nie als einzige Abgrenzung */
+  --c-on-primary: #FFFFFF;
+
+  --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --fs-base: 1.125rem;          /* 18px */
+  --lh-base: 1.6;
+  --measure: 70ch;
+  --content-max: 1100px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+
+  --radius: 12px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 2px rgba(28, 38, 34, 0.06), 0 4px 16px rgba(28, 38, 34, 0.08);
+
+  --focus-color: var(--c-primary);
+  --focus-width: 3px;
+  --focus-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Basis
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  color: var(--c-text);
+  background: var(--c-bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-wrap: break-word;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--c-primary);
+  margin: var(--space-5) 0 var(--space-3);
+  hyphens: auto;
+}
+
+h1 { font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem); margin-top: 0; }
+h2 { font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem); }
+h3 { font-size: 1.3rem; }
+h4 { font-size: 1.125rem; }
+
+p, ul, ol, dl, table, figure, blockquote {
+  margin: 0 0 var(--space-3);
+}
+
+p, li, dd, figcaption {
+  max-width: var(--measure);
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--c-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Sichtbarer Fokus (2.4.7 / 2.4.13) */
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+  border-radius: 2px;
+}
+
+/* Fokussierte Elemente nie unter fixierten Leisten (2.4.11) */
+:target,
+:focus {
+  scroll-margin-top: var(--space-5);
+  scroll-margin-bottom: 12rem; /* Platz für das Cookie-Banner (Schritt 4) */
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Elemente, die nur mit JavaScript funktionieren */
+.no-js .js-only {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Layout
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+
+@media (min-width: 48em) {
+  .container { padding-inline: var(--space-4); }
+}
+
+.page {
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.section {
+  padding-block: var(--space-5);
+}
+
+/* --------------------------------------------------------------------------
+   5. Übungshinweis (oberster Balken)
+   -------------------------------------------------------------------------- */
+.study-notice {
+  background: var(--c-wood-light);
+  color: var(--c-text);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: center;
+  padding: var(--space-2) var(--space-3);
+}
+
+.study-notice p {
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   6. Skip-Link
+   -------------------------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: var(--space-2);
+  z-index: 1000;
+  padding: var(--space-2) var(--space-3);
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+  outline-color: var(--c-text);
+}
+
+/* --------------------------------------------------------------------------
+   7. Header
+   -------------------------------------------------------------------------- */
+.site-header {
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border-subtle);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-3);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 650;
+  color: var(--c-primary);
+  text-decoration: none;
+  margin-right: auto;
+}
+
+.site-nav {
+  order: 3;
+  flex-basis: 100%;
+}
+
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  color: var(--c-text);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.site-nav a:hover {
+  color: var(--c-primary);
+  text-decoration: underline;
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--c-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.header-cta {
+  order: 2;
+}
+
+@media (min-width: 56em) {
+  .site-nav {
+    order: 2;
+    flex-basis: auto;
+  }
+  .header-cta {
+    order: 3;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Buttons
+   -------------------------------------------------------------------------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  border: 2px solid var(--c-primary);
+  border-radius: 999px;
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.button:hover {
+  background: var(--c-primary-dark);
+  border-color: var(--c-primary-dark);
+}
+
+.button--secondary {
+  background: transparent;
+  color: var(--c-primary);
+}
+
+.button--secondary:hover {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+}
+
+/* --------------------------------------------------------------------------
+   9. Karten
+   -------------------------------------------------------------------------- */
+.card {
+  background: var(--c-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-4);
+  /* Rahmen für Windows-Kontrastmodus / forced colors */
+  border: 1px solid transparent;
+}
+
+/* --------------------------------------------------------------------------
+   10. Platzhalter (Texte, die der Projektinhaber selbst schreibt)
+   -------------------------------------------------------------------------- */
+.placeholder {
+  max-width: var(--measure);
+  padding: var(--space-3);
+  border: 2px dashed var(--c-border);      /* ≈ 4,3 : 1 */
+  border-radius: var(--radius-sm);
+  background: var(--c-surface);
+  color: var(--c-muted);                   /* ≈ 6,9 : 1 auf Weiß */
+  font-style: italic;
+}
+
+.placeholder::before {
+  content: "Platzhalter: ";
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   11. Tabellen
+   -------------------------------------------------------------------------- */
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  box-shadow: var(--shadow);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+caption {
+  text-align: left;
+  font-weight: 600;
+  padding: var(--space-3);
+}
+
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--c-border-subtle);
+}
+
+thead th {
+  background: var(--c-wood-light);
+  color: var(--c-text);
+  border-bottom: 2px solid var(--c-border);
+}
+
+/* --------------------------------------------------------------------------
+   12. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background: var(--c-wood-light);
+  color: var(--c-text);
+  padding-block: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.site-footer__brand {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 650;
+  color: var(--c-primary);
+  margin-bottom: var(--space-1);
+}
+
+.site-footer__tagline {
+  margin-bottom: var(--space-4);
+}
+
+.footer-nav ul {
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
+.footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--c-text);
+}
+
+.footer-nav a:hover {
+  color: var(--c-primary);
+}
+
+.footer-nav a[aria-current="page"] {
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   13. Bewegung reduzieren
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* --------------------------------------------------------------------------
+   14. Erzwungene Farben (Windows-Kontrastmodus)
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  .button { border-color: ButtonText; }
+  .placeholder { border-color: CanvasText; }
+  :focus-visible { outline-color: Highlight; }
+}
+
+/* --------------------------------------------------------------------------
+   15. Druck
+   -------------------------------------------------------------------------- */
+@media print {
+  .study-notice,
+  .skip-link,
+  .site-nav,
+  .header-cta,
+  .js-only {
+    display: none !important;
+  }
+  body { background: #fff; }
+}
