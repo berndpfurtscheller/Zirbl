@@ -57,7 +57,7 @@ a { color: var(--green); text-underline-offset: 0.2em; }
 .skip-link:focus { top: 1rem; }
 
 .container { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
-main section { padding: 3.5rem 0; }
+main section { padding: 1.5rem 0; }
 .alt { background: var(--white); }
 .lead { font-size: 1.2rem; color: var(--muted); }
 
